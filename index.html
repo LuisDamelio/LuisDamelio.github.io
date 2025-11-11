@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Infografía - Gastro Asesorías</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Brilliant Blues -->
+    <!-- Application Structure Plan: Se ha diseñado una narrativa infográfica de una sola página que sigue un flujo lógico de "Problema -> Posición -> Solución -> Viabilidad -> Ejecución". Esta estructura es ideal para presentar un caso de negocio: (1) Atrae con KPIs clave. (2) Define el problema y la oportunidad del mercado. (3) Establece el posicionamiento estratégico (FODA). (4) Presenta la solución (Servicios y Paquetes). (5) Prueba la viabilidad (Finanzas). (6) Demuestra la capacidad de ejecución (Plan y Equipo). Este flujo guía al usuario de forma persuasiva. -->
+    <!-- Visualization & Content Choices:
+    1.  KPIs Clave: Meta: Informar/Enganchar. Viz: 3 Tarjetas de "Número Grande" (HTML/Tailwind). Justificación: Alto impacto visual para resumir el caso. (NO SVG).
+    2.  Análisis de Mercado: Meta: Comparar. Viz: Gráfico de Barras (Chart.js). Data: 'analisis_mercado' (67% Tasa de Cierre vs 15% Crecimiento). Justificación: Muestra claramente la tensión entre el problema (alta falla) y la oportunidad (crecimiento). (NO SVG).
+    3.  Análisis FODA: Meta: Organizar. Viz: Diagrama de 4 Cuadrantes (HTML/Tailwind Grid). Data: 'analisis_foda'. Justificación: Representación visual clara de la estrategia sin necesidad de SVG/Mermaid. (NO SVG).
+    4.  Servicios y Paquetes: Meta: Organizar. Viz: Tarjetas de precios (HTML/Tailwind). Data: 'servicios_gastro_asesorias' y 'paquetes_gastro_asesorias'. Justificación: Es el formato estándar y más claro para presentar una oferta de servicios escalonada. (NO SVG).
+    5.  Proyección Financiera: Meta: Mostrar Cambio/Comparar. Viz: Gráfico Combinado (Línea y Barras) (Chart.js). Data: 'proyeccion_financiera'. Justificación: Muestra ingresos vs. costos (barras) y el crecimiento de la utilidad acumulada (línea) para visualizar el punto de equilibrio (Q2) y la rentabilidad ($46M). (NO SVG).
+    6.  Plan de Implementación: Meta: Organizar (Proceso). Viz: Diagrama de Flujo/Línea de Tiempo (HTML/Tailwind). Data: 'fases_implementacion'. Justificación: Visualiza las 5 fases del proyecto de forma secuencial. (NO SVG/Mermaid).
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .chart-wrapper {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 64rem;
+            height: 24rem; 
+        }
+        @media (min-width: 768px) {
+            .chart-wrapper {
+                height: 28rem; 
+            }
+        }
+        .chart-wrapper-sm {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 42rem; 
+            height: 20rem; 
+        }
+        @media (min-width: 768px) {
+            .chart-wrapper-sm {
+                height: 24rem; 
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-[#00529B]">
+                Gastro Asesorías
+            </h1>
+            <div class="hidden md:flex space-x-6">
+                <a href="#problema" class="text-gray-600 hover:text-[#0077B6]">El Problema</a>
+                <a href="#solucion" class="text-gray-600 hover:text-[#0077B6]">La Solución</a>
+                <a href="#viabilidad" class="text-gray-600 hover:text-[#0077B6]">Viabilidad</a>
+                <a href="#plan" class="text-gray-600 hover:text-[#0077B6]">El Plan</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="hero" class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Transformando el Fracaso en Éxito Gastronómico</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-10">
+                Una propuesta de negocio para redefinir la consultoría gastronómica en Colombia, enfocada en la rentabilidad y la estandarización.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div class="bg-white p-6 rounded-lg shadow-xl border-t-4 border-[#0077B6]">
+                    <span class="text-5xl font-bold text-[#00529B]">67%</span>
+                    <p class="text-lg text-gray-700 mt-2">Tasa de Cierre</p>
+                    <p class="text-sm text-gray-500">De restaurantes en sus primeros 4 años. Este es el problema que resolvemos.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-xl border-t-4 border-[#0096C7]">
+                    <span class="text-5xl font-bold text-[#00529B]">15%</span>
+                    <p class="text-lg text-gray-700 mt-2">Crecimiento Anual</p>
+                    <p class="text-sm text-gray-500">Del sector gastronómico (Medellín 2025). Esta es la oportunidad.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-xl border-t-4 border-[#00B4D8]">
+                    <span class="text-5xl font-bold text-[#00529B]">$46M</span>
+                    <p class="text-lg text-gray-700 mt-2">Utilidad Neta (Año 1)</p>
+                    <p class="text-sm text-gray-500">Proyección de rentabilidad demostrando la viabilidad de nuestro modelo.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-t border-gray-200">
+
+        <section id="problema" class="mb-16 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center text-gray-900 mb-4">El Problema y la Oportunidad del Mercado</h3>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto text-center mb-10">
+                El sector gastronómico presenta una paradoja: un alto crecimiento impulsado por la demanda, pero una inestabilidad extrema debido a la falta de profesionalización. El 67% de los restaurantes fracasan por una gestión deficiente de costos y procesos, no por mala comida.
+            </p>
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <div class="chart-wrapper-sm">
+                    <canvas id="marketChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="foda" class="mb-16">
+            <h3 class="text-3xl font-bold text-center text-gray-900 mb-4">Posicionamiento Estratégico (FODA)</h3>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto text-center mb-10">
+                Nuestro modelo de negocio está diseñado para capitalizar las oportunidades del mercado y mitigar sus amenazas, apalancándose en nuestras fortalezas clave para superar las debilidades iniciales.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-green-500">
+                    <h4 class="text-xl font-bold text-green-700 mb-3">Fortalezas</h4>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>Oferta integral de 7 áreas de servicio.</li>
+                        <li>Equipo multidisciplinario de expertos.</li>
+                        <li>Enfoque en estandarización y *Food Cost*.</li>
+                        <li>Conocimiento del mercado local.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-[#0096C7]">
+                    <h4 class="text-xl font-bold text-[#0077B6] mb-3">Oportunidades</h4>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>67% de tasa de cierre genera alta demanda.</li>
+                        <li>15% de crecimiento anual del sector.</li>
+                        <li>Necesidad de optimización post-pandemia.</li>
+                        <li>Mercado de más de 83,000 restaurantes.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-yellow-500">
+                    <h4 class="text-xl font-bold text-yellow-700 mb-3">Debilidades</h4>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>Marca nueva sin reconocimiento inicial.</li>
+                        <li>Inversión inicial considerable ($8.5M - $20M).</li>
+                        <li>Dependencia de generación de casos de éxito.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-red-500">
+                    <h4 class="text-xl font-bold text-red-700 mb-3">Amenazas</h4>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>Saturación de consultores *genéricos*.</li>
+                        <li>Crisis económicas que reducen inversión.</li>
+                        <li>Expectativas de resultados inmediatos.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <hr class="my-16 border-t border-gray-200">
+
+        <section id="solucion" class="mb-16 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center text-gray-900 mb-4">Nuestra Solución Integral</h3>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto text-center mb-10">
+                Ofrecemos un portafolio de 7 servicios clave, empaquetados en 4 niveles de consultoría. Esto nos permite ser la única solución *end-to-end* que un restaurante necesita, desde la idea inicial hasta la optimización financiera y el marketing.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col justify-between border-b-4 border-gray-300">
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">Básico</h4>
+                    <p class="text-sm text-gray-600 mb-4">Emprendedores y negocios pequeños.</p>
+                    <span class="text-3xl font-bold text-[#00529B] mb-4">$2.5M+</span>
+                    <ul class="text-sm space-y-2 text-gray-700">
+                        <li><span class="text-[#0077B6] font-bold">✓</span> Consultoría inicial (2 sesiones)</li>
+                        <li><span class="text-[#0077B6] font-bold">✓</span> Estandarización 10 recetas</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col justify-between border-b-4 border-[#90E0EF]">
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">Intermedio</h4>
+                    <p class="text-sm text-gray-600 mb-4">Restaurantes buscando eficiencia.</p>
+                    <span class="text-3xl font-bold text-[#00529B] mb-4">$6M+</span>
+                    <ul class="text-sm space-y-2 text-gray-700">
+                        <li><span class="text-[#0077B6] font-bold">✓</span> Consultoría (4 sesiones)</li>
+                        <li><span class="text-[#0077B6] font-bold">✓</span> Estandarización 20 recetas</li>
+                        <li><span class="text-[#0077B6] font-bold">✓</span> Capacitación (1 semana)</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col justify-between border-b-4 border-[#0096C7]">
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">Premium</h4>
+                    <p class="text-sm text-gray-600 mb-4">Nuevas aperturas o renovaciones.</p>
+                    <span class="text-3xl font-bold text-[#00529B] mb-4">$15M+</span>
+                    <ul class="text-sm space-y-2 text-gray-700">
+                        <li><span class="text-[#0077B6] font-bold">✓</span> Desarrollo de Concepto</li>
+                        <li><span class="text-[#0077B6] font-bold">✓</span> Estandarización Completa</li>
+                        <li><span class="text-[#0077B6] font-bold">✓</span> Asesoría Financiera</li>
+                    </ul>
+                </div>
+                <div class="bg-[#00529B] text-white p-6 rounded-lg shadow-2xl flex flex-col justify-between border-b-4 border-[#CAF0F8] scale-105">
+                    <h4 class="text-xl font-bold mb-2">Integral</h4>
+                    <p class="text-sm text-gray-200 mb-4">Proyectos a gran escala y cadenas.</p>
+                    <span class="text-3xl font-bold mb-4">$35M+</span>
+                    <ul class="text-sm space-y-2">
+                        <li><span class="text-[#CAF0F8] font-bold">✓</span> Acompañamiento (3 meses)</li>
+                        <li><span class="text-[#CAF0F8] font-bold">✓</span> Todos los 7 Servicios</li>
+                        <li><span class="text-[#CAF0F8] font-bold">✓</span> Adecuaciones Locativas</li>
+                        <li><span class="text-[#CAF0F8] font-bold">✓</span> Marketing Digital (3 meses)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-t border-gray-200">
+
+        <section id="viabilidad" class="mb-16 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center text-gray-900 mb-4">Proyección de Viabilidad (Año 1)</h3>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto text-center mb-10">
+                La viabilidad financiera es clara. El modelo proyecta una inversión inicial para cubrir los costos operativos del primer trimestre. Se espera alcanzar el **punto de equilibrio en el Trimestre 2 (Mes 4-6)**, cerrando el año 1 con una utilidad neta acumulada de **$46,000,000 COP** gracias al escalamiento de proyectos.
+            </p>
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <div class="chart-wrapper">
+                    <canvas id="financialChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-t border-gray-200">
+
+        <section id="plan" class="mb-16 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center text-gray-900 mb-4">Plan de Implementación y Crecimiento</h3>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto text-center mb-10">
+                La ejecución se basa en un plan de 5 fases claras, una estrategia de marketing priorizada para generar credibilidad y una estructura de equipo escalable para controlar costos.
+            </p>
+
+            <h4 class="text-2xl font-bold text-center text-gray-800 mb-8">Fases del Proyecto</h4>
+            <div class="flex flex-col md:flex-row md:space-x-4 space-y-4 md:space-y-0 overflow-x-auto pb-4">
+                <div class="bg-white p-5 rounded-lg shadow-lg border-t-4 border-[#00B4D8] flex-shrink-0 w-full md:w-1/5">
+                    <span class="text-sm font-bold text-[#00529B]">FASE 1</span>
+                    <h5 class="text-lg font-semibold my-1">Constitución Legal</h5>
+                    <p class="text-sm text-gray-600">2-4 semanas. Registro SAS, NIT, Cámara de Comercio.</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg shadow-lg border-t-4 border-[#0096C7] flex-shrink-0 w-full md:w-1/5">
+                    <span class="text-sm font-bold text-[#00529B]">FASE 2</span>
+                    <h5 class="text-lg font-semibold my-1">Estruct. Comercial</h5>
+                    <p class="text-sm text-gray-600">3-6 semanas. Definición de portafolio, precios, propuesta de valor.</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg shadow-lg border-t-4 border-[#0077B6] flex-shrink-0 w-full md:w-1/5">
+                    <span class="text-sm font-bold text-[#00529B]">FASE 3</span>
+                    <h5 class="text-lg font-semibold my-1">Marketing y Posic.</h5>
+                    <p class="text-sm text-gray-600">4-8 semanas. Creación de marca, sitio web, redes sociales.</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg shadow-lg border-t-4 border-[#00529B] flex-shrink-0 w-full md:w-1/5">
+                    <span class="text-sm font-bold text-[#00529B]">FASE 4</span>
+                    <h5 class="text-lg font-semibold my-1">Lanzamiento</h5>
+                    <p class="text-sm text-gray-600">2-4 semanas. Evento, contacto con primeros clientes, alianzas.</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg shadow-lg border-t-4 border-gray-400 flex-shrink-0 w-full md:w-1/5">
+                    <span class="text-sm font-bold text-gray-600">FASE 5</span>
+                    <h5 class="text-lg font-semibold my-1">Operación</h5>
+                    <p class="text-sm text-gray-600">Continuo. Gestión de proyectos y mejora continua.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mt-12">
+                <div>
+                    <h4 class="text-2xl font-bold text-gray-800 mb-6">Estrategia de Marketing (Priorizada)</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-sm font-bold py-1 px-3 rounded-full bg-[#00B4D8] text-[#00529B]">Prioridad 1</span>
+                            <ul class="list-disc list-inside space-y-1 mt-2 text-gray-700">
+                                <li>Referencias y Testimonios (Orgánico)</li>
+                                <li>Sitio Web Profesional + SEO</li>
+                                <li>Redes Sociales (LinkedIn, Instagram)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <span class="text-sm font-bold py-1 px-3 rounded-full bg-blue-200 text-blue-800">Prioridad 2</span>
+                            <ul class="list-disc list-inside space-y-1 mt-2 text-gray-700">
+                                <li>Networking y Eventos del Sector</li>
+                                <li>Marketing de Contenidos (Blog/Videos)</li>
+                                <li>Email Marketing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-2xl font-bold text-gray-800 mb-6">Estructura de Equipo (Escalable)</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-sm font-bold py-1 px-3 rounded-full bg-[#00B4D8] text-[#00529B]">Central (Fijo)</span>
+                            <ul class="list-disc list-inside space-y-1 mt-2 text-gray-700">
+                                <li>Director General / Fundador</li>
+                                <li>Consultor Gastronómico Senior</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <span class="text-sm font-bold py-1 px-3 rounded-full bg-blue-200 text-blue-800">Por Proyecto (Variable)</span>
+                            <ul class="list-disc list-inside space-y-1 mt-2 text-gray-700">
+                                <li>Chef Consultor (Freelance)</li>
+                                <li>Consultor Financiero (Tiempo parcial)</li>
+                                <li>Especialista en Marketing (Freelance)</li>
+                                <li>Arquitecto / Diseñador (Por proyecto)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#00529B] text-gray-200 mt-16 py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Gastro Asesorías. Todos los derechos reservados.</p>
+            <p class="text-sm text-gray-300 mt-1">Propuesta de Negocio Confidencial preparada por LUIS JOSÉ DAMELIO.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.font.weight = '500';
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+            
+            const formatCurrency = (value) => {
+                if (Math.abs(value) >= 1000000) {
+                    return (value / 1000000).toLocaleString('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }) + 'M';
+                }
+                return value.toLocaleString('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
+            };
+
+            const marketChartCtx = document.getElementById('marketChart').getContext('2d');
+            new Chart(marketChartCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Tasa de Cierre (4 Años)', 'Crecimiento Anual (Medellín)'],
+                    datasets: [{
+                        label: 'Porcentaje',
+                        data: [67, 15],
+                        backgroundColor: [
+                            '#CBD5E0', 
+                            '#0077B6'  
+                        ],
+                        borderColor: [
+                            '#A0AEC0',
+                            '#00529B'
+                        ],
+                        borderWidth: 1,
+                        barThickness: 50
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: (value) => value + '%',
+                                font: { size: 12 }
+                            }
+                        },
+                        y: {
+                            ticks: { font: { size: 14 } }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        title: {
+                            display: true,
+                            text: 'El Problema (67% Cierre) vs. La Oportunidad (15% Crecimiento)',
+                            font: { size: 16 }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback,
+                                label: (context) => context.raw + '%'
+                            }
+                        }
+                    }
+                }
+            });
+
+            const financialChartCtx = document.getElementById('financialChart').getContext('2d');
+            new Chart(financialChartCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Trimestre 1 (Mes 1-3)', 'Trimestre 2 (Mes 4-6)', 'Trimestre 3 (Mes 7-9)', 'Trimestre 4 (Mes 10-12)'],
+                    datasets: [
+                        {
+                            label: 'Ingresos Totales',
+                            data: [8000000, 20000000, 35000000, 50000000],
+                            backgroundColor: '#0096C7',
+                        },
+                        {
+                            label: 'Costos Operativos',
+                            data: [12000000, 15000000, 18000000, 22000000],
+                            backgroundColor: '#CBD5E0', 
+                        },
+                        {
+                            label: 'Resultado Acumulado',
+                            data: [-4000000, 1000000, 18000000, 46000000],
+                            type: 'line',
+                            borderColor: '#00529B',
+                            backgroundColor: 'rgba(0, 82, 155, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.1,
+                            yAxisID: 'y1' 
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    scales: {
+                        x: {
+                            stacked: false,
+                            ticks: { font: { size: 12 } }
+                        },
+                        y: {
+                            stacked: false,
+                            beginAtZero: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Ingresos y Costos (COP)'
+                            },
+                            ticks: {
+                                callback: (value) => formatCurrency(value)
+                            }
+                        },
+                        y1: { 
+                            type: 'linear',
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: 'Resultado Acumulado (COP)'
+                            },
+                            ticks: {
+                                callback: (value) => formatCurrency(value)
+                            },
+                            grid: {
+                                drawOnChartArea: false 
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Proyección de Rentabilidad (Año 1)',
+                            font: { size: 16 }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback,
+                                label: (context) => {
+                                    return `${context.dataset.label}: ${formatCurrency(context.raw)}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
